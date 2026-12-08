@@ -1,0 +1,16 @@
+{
+  "name": "book-shelf",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prep": "node prep.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
