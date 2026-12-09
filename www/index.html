@@ -11,7 +11,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 #bar button,#bar label{background:none;border:1px solid #8886;color:var(--fg);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
 #title{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.7}
 #stage{touch-action:none;user-select:none;-webkit-user-select:none;position:relative;margin:0 auto;perspective:1600px;perspective-origin:35% 50%;overflow:hidden}
-.vp{position:absolute;inset:0;overflow:hidden;background:var(--bg);padding:20px 20px 30px}
+.vp{position:absolute;inset:0;overflow:hidden;background:var(--bg);padding:36px 20px 30px}
 .vp{contain:paint}
 .vp .in{will-change:transform;height:100%;column-fill:auto;line-height:1.5;text-align:justify;hyphens:auto;transition:none}
 .vp p{margin:0 0 .6em;text-indent:1.2em}
@@ -49,7 +49,7 @@ body.inshelf .rd,body.inshelf #home,body.inshelf #stage{display:none}
 body:not(.inshelf) #addl,body:not(.inshelf) #fold,body:not(.inshelf) #shelf{display:none}
 #bar label{display:inline-block}
 #shelf{height:calc(100% - 46px);overflow:auto;padding:40px 8px 40px;position:relative}
-#scan{position:absolute;left:0;right:0;top:50px;z-index:5;text-align:center;font:13px sans-serif;pointer-events:none}
+#scan{position:absolute;left:0;right:0;top:56px;z-index:5;text-align:center;font:13px sans-serif;pointer-events:none}
 #scan span{display:inline-block;pointer-events:auto;background:#000c;color:#fff;border-radius:16px;padding:6px 14px;max-width:92%}
 #scan button{pointer-events:auto;background:#e3d9ae;color:#222;border:0;border-radius:16px;padding:7px 14px;font-size:13px;cursor:pointer}
 #empty{text-align:center;font:15px sans-serif;opacity:.7;margin:6px 0 14px}
@@ -83,14 +83,45 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 .seg button{background:none;border:0;color:var(--fg);padding:8px 14px;font-size:14px;cursor:pointer}
 .seg button.on{background:#8a6a3a;color:#fff}
 .close{display:block;margin:14px 0 0 auto;background:#8a6a3a;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-size:14px;cursor:pointer}
+
+#shelf{height:100%;padding:0;background:#1d140d}
+#mb{position:fixed;top:8px;right:8px;z-index:15;width:40px;height:40px;padding:0;background:#e3d9ae;color:#2b1f15;border:3px solid #000;border-radius:0;box-shadow:3px 3px 0 #000;font:bold 20px monospace;cursor:pointer;opacity:.92}
+#mb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+#menu{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:flex-end;z-index:20;padding:56px 12px 12px}
+#menu.on{display:flex}
+#menu .sheet{max-width:320px}
+.sheet{border:4px solid #000;border-radius:0;box-shadow:6px 6px 0 #000;font-family:"Courier New",monospace}
+.mbtn{display:block;width:100%;text-align:left;margin:8px 0;background:#e3d9ae;color:#2b1f15;border:3px solid #000;border-radius:0;box-shadow:3px 3px 0 #000;padding:12px;font:bold 15px "Courier New",monospace;cursor:pointer}
+.mbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.seg{border:3px solid #000;border-radius:0}
+.seg button{font-family:"Courier New",monospace;font-weight:bold}
+.close{border:3px solid #000;border-radius:0;box-shadow:3px 3px 0 #000;font:bold 14px "Courier New",monospace}
+#scan span{border-radius:0;border:3px solid #000;background:#e3d9ae;color:#2b1f15;font-family:"Courier New",monospace;font-weight:bold}
+#scan button{border-radius:0;border:3px solid #000;font-family:"Courier New",monospace;font-weight:bold}
+#empty{position:absolute;left:0;right:0;top:40%;z-index:2;pointer-events:none;color:#e3d9ae;font:bold 18px "Courier New",monospace;opacity:.85;text-shadow:2px 2px 0 #000}
+.rack{border-radius:0;box-shadow:none}
+.cell{padding-bottom:20px;background:repeating-linear-gradient(90deg,#33240f 0 6px,#2b1e0d 6px 12px);box-shadow:inset 0 8px 0 #160e07,inset 4px 0 0 #160e07,inset -4px 0 0 #160e07}
+.cell::after{height:20px;background:linear-gradient(#c58f50 0 4px,#9a6a38 4px 12px,#6b4524 12px 16px,#3b2410 16px);box-shadow:none}
+.bk{border-radius:0;transform:none;transition:transform .12s steps(2);background:var(--cov,#5f7468);font-family:"Courier New",monospace;box-shadow:inset 4px 4px 0 rgba(255,255,255,.22),inset -4px -4px 0 rgba(0,0,0,.4),inset 10px 0 0 rgba(0,0,0,.28),0 0 0 3px #000}
+.bk:hover{transform:translateY(-8px);box-shadow:inset 4px 4px 0 rgba(255,255,255,.22),inset -4px -4px 0 rgba(0,0,0,.4),inset 10px 0 0 rgba(0,0,0,.28),0 0 0 3px #000}
+.bk:active{transform:translateY(-4px)}
+.bt{border:3px solid rgba(227,217,174,.9);border-radius:0;background:rgba(0,0,0,.18);margin-left:8px;font-family:"Courier New",monospace;text-shadow:1px 1px 0 #000}
+.bk .ring{left:10px;right:6px;bottom:6px;width:auto;height:14px;aspect-ratio:auto;border:2px solid #000;border-radius:0;background:linear-gradient(90deg,#c9a24a calc(var(--p,0)*1%),#1b1b1b 0);box-shadow:none;display:block}
+.bk .ring b{display:block;width:100%;height:100%;border-radius:0;background:none;color:#fff;font:bold 9px/10px "Courier New",monospace;text-align:center;letter-spacing:0;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000}
+.bk .ring.done{background:#c9a24a}
+.bk .x{border-radius:0;background:#a22;border:2px solid #000;top:-7px;right:-7px;width:20px;height:20px;line-height:16px;font-family:monospace}
+.cover{border-radius:0;background:var(--cov,#5f7468);box-shadow:inset 0 0 0 4px #000,inset 14px 0 0 4px rgba(0,0,0,.35),inset 18px 18px 0 -10px rgba(255,255,255,.2)}
+.cin{border:4px solid #e3d9ae;outline:none;opacity:1;font-family:"Courier New",monospace;text-shadow:2px 2px 0 #000;color:#f0e6b8}
+.orn{height:4px;background:#e3d9ae}
 </style></head><body class="inshelf">
-<div id="bar">
-<button id="home">← Полка</button>
-<label id="addl">+ Добавить<input id="file" type="file" multiple hidden></label>
-<button id="fold">📁 Папка</button>
-<span id="title">Моя полка</span>
-<button id="bset" title="Настройки">⚙</button><button id="bhelp" title="Справка">ℹ</button>
-</div>
+<button id="mb" title="Меню">☰</button>
+<div id="menu"><div class="sheet"><h3 id="title">Моя полка</h3>
+<button class="mbtn" id="home">← На полку</button>
+<label class="mbtn" id="addl">+ Добавить книги<input id="file" type="file" multiple hidden></label>
+<button class="mbtn" id="fold">📁 Выбрать папку</button>
+<button class="mbtn" id="bset">⚙ Настройки</button>
+<button class="mbtn" id="bhelp">ℹ О читалке</button>
+<button class="close" id="cmenu">Закрыть</button></div></div>
 <div id="modal"><div class="sheet"><h3>Настройки</h3>
 <div class="row"><span>Анимация листания</span><div class="seg"><button id="an1">Вкл</button><button id="an0">Выкл</button></div></div>
 <div class="row"><span>Размер текста</span><div class="seg"><button id="fsm">A−</button><button id="fsv" disabled>19</button><button id="fsp">A+</button></div></div>
@@ -98,8 +129,8 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 <button class="close" id="cset">Закрыть</button></div></div>
 <div id="mhelp"><div class="sheet"><h3>О читалке</h3>
 <h4>Форматы</h4><ul><li>Читает EPUB, FB2, DOCX (Word) и TXT.</li><li>PDF, MOBI и старый DOC не поддерживаются: сохрани такие файлы в один из форматов выше.</li><li>Показывается только текст: картинки, таблицы и сложная вёрстка не отображаются.</li></ul>
-<h4>Как добавить книги</h4><ul><li>Кнопка «+ Добавить»: выбери один или несколько файлов.</li><li>Кнопка «📁 Папка» есть в Chrome и Edge на компьютере и в части мобильных браузеров: выбери папку, и книги из неё (до 3 уровней вложенности) будут добавляться сами. В приложении APK её нет, там добавляй файлы через «+ Добавить».</li></ul>
-<h4>Чтение</h4><ul><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в настройках ⚙.</li></ul>
+<h4>Как добавить книги</h4><ul><li>Меню ☰ → «+ Добавить книги»: выбери один или несколько файлов.</li><li>Меню ☰ → «📁 Выбрать папку» есть в Chrome и Edge на компьютере и в части мобильных браузеров: выбери папку, и книги из неё (до 3 уровней вложенности) будут добавляться сами. В приложении APK её нет, там добавляй файлы через «+ Добавить книги».</li></ul>
+<h4>Чтение</h4><ul><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в меню ☰ → ⚙ Настройки.</li></ul>
 <h4>Полка</h4><ul><li>Крестик на книге убирает её с полки, сам файл не удаляется.</li><li>Книги хранятся на устройстве, внутри приложения или браузера, и не передаются никуда.</li></ul>
 <button class="close" id="chelp">Закрыть</button></div></div>
 <div id="scan"></div>
@@ -119,7 +150,7 @@ if(localStorage.dark==='1')document.body.classList.add('dark');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 function size(){
- W=Math.min(innerWidth,720);H=innerHeight-46;
+ W=Math.min(innerWidth,720);H=innerHeight;
  stage.style.width=W+'px';stage.style.height=H+'px';
 }
 function paginate(){
@@ -236,6 +267,12 @@ for(const [m,b] of [['#modal','#cset'],['#mhelp','#chelp']]){
  $(m).addEventListener('click',e=>{if(e.target===$(m))$(m).classList.remove('on');});
 }
 syncUI();
+$('#mb').onclick=()=>$('#menu').classList.add('on');
+$('#cmenu').onclick=()=>$('#menu').classList.remove('on');
+$('#menu').addEventListener('click',e=>{
+ if(e.target===$('#menu'))$('#menu').classList.remove('on');
+ else if(e.target.closest('.mbtn'))setTimeout(()=>$('#menu').classList.remove('on'),60);
+});
 function go(d){
  if(busy||!paras.length||!begin(d))return;
  if(!anim){cur+=d;dir=0;t=0;reset();return;}
@@ -334,10 +371,10 @@ $('#file').onchange=async e=>{
 async function renderShelf(popId){
  const list=(await allBooks()).sort((a,b)=>b.added-a.added);
  const sh=$('#shelf');sh.innerHTML='';
- const avail=sh.clientWidth-16,cols=Math.min(8,Math.max(3,Math.floor(avail/128))),cw=Math.min(150,Math.floor(avail/cols));
+ const avail=sh.clientWidth,cols=Math.min(10,Math.max(3,Math.round(avail/120))),cw=Math.floor(avail/cols),rows=Math.max(Math.ceil(list.length/cols),Math.ceil(sh.clientHeight/(cw*1.4)));
  if(!list.length){const em=document.createElement('div');em.id='empty';em.textContent='Полка пуста';sh.appendChild(em);}
  const rack=document.createElement('div');rack.className='rack';rack.style.width=(cols*cw)+'px';rack.style.setProperty('--cw',cw+'px');
- const total=Math.max(cols*2,Math.ceil(list.length/cols)*cols);
+ const total=rows*cols;
  for(let i=0;i<total;i++){
   const cell=document.createElement('div');cell.className='cell';
   const b=list[i];
@@ -364,7 +401,7 @@ async function renderShelf(popId){
 async function openBook(id){
  const rec=await getBook(id);if(!rec){renderShelf();return;}
  document.body.classList.remove('inshelf');
- $('#title').textContent=rec.title;
+ $('#title').textContent=rec.title.length>40?rec.title.slice(0,40)+'…':rec.title;
  key=rec.id;bookTitle=rec.title;bookAuthor=rec.author||'';paras=rec.paras;
  cur=+localStorage['pos_'+key]||0;dir=0;t=0;
  paginate();
