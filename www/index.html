@@ -13,7 +13,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 #stage{touch-action:none;user-select:none;-webkit-user-select:none;position:relative;margin:0 auto;perspective:1600px;perspective-origin:35% 50%;overflow:hidden}
 .vp{position:absolute;inset:0;overflow:hidden;background:var(--bg);padding:36px 20px 30px}
 .vp{contain:paint}
-.vp .in{will-change:transform;height:100%;column-fill:auto;line-height:1.5;text-align:justify;hyphens:auto;transition:none}
+.vp .in{will-change:transform;height:100%;column-fill:auto;line-height:1.5;text-align:justify;transition:none}
 .vp p{margin:0 0 .6em;text-indent:1.2em}
 .num{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:11px sans-serif;opacity:.5}
 #flip{position:absolute;inset:0;transform-origin:left center;will-change:transform}
@@ -113,6 +113,8 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 .cover{border-radius:0;background:var(--cov,#5f7468);box-shadow:inset 0 0 0 4px #000,inset 14px 0 0 4px rgba(0,0,0,.35),inset 18px 18px 0 -10px rgba(255,255,255,.2)}
 .cin{border:4px solid #e3d9ae;outline:none;opacity:1;font-family:"Courier New",monospace;text-shadow:2px 2px 0 #000;color:#f0e6b8}
 .orn{height:4px;background:#e3d9ae}
+#busy{position:fixed;inset:0;z-index:30;background:#000a;color:#e3d9ae;display:none;align-items:center;justify-content:center;font:bold 18px 'Courier New',monospace;text-align:center;padding:20px}
+#busy.on{display:flex}
 </style></head><body class="inshelf">
 <button id="mb" title="Меню">☰</button>
 <div id="menu"><div class="sheet"><h3 id="title">Моя полка</h3>
@@ -133,6 +135,7 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 <h4>Чтение</h4><ul><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в меню ☰ → ⚙ Настройки.</li></ul>
 <h4>Полка</h4><ul><li>Крестик на книге убирает её с полки, сам файл не удаляется.</li><li>Книги хранятся на устройстве, внутри приложения или браузера, и не передаются никуда.</li></ul>
 <button class="close" id="chelp">Закрыть</button></div></div>
+<div id="busy"></div>
 <div id="scan"></div>
 <div id="shelf"></div>
 <div id="stage">
@@ -147,6 +150,8 @@ const $=s=>document.querySelector(s);
 const fedge=$('#fedge'),flap=$('#flap'),flip=$('#flip'),cast=$('#cast'),stage=$('#stage'),below=$('#below'),leaf=$('#leaf'),shade=$('#shade');
 let bookTitle='',bookAuthor='',paras=[],n=1,cur=0,key='',W=0,H=0,fs=+localStorage.fs||19,busy=false;
 if(localStorage.dark==='1')document.body.classList.add('dark');
+const showBusy=m=>{$('#busy').textContent=m;$('#busy').classList.add('on');return new Promise(r=>requestAnimationFrame(()=>setTimeout(r,40)));};
+const hideBusy=()=>$('#busy').classList.remove('on');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 function size(){
@@ -155,13 +160,14 @@ function size(){
 }
 function paginate(){
  size();
+ const html=paras.map(p=>'<p>'+esc(p)+'</p>').join('');
  for(const vp of [below,leaf]){
   const inn=vp.querySelector('.in');
   inn.style.fontSize=fs+'px';
   inn.style.columnWidth=(W-40)+'px';
   inn.style.columnGap='40px';
   inn.style.width=(W-40)+'px';
-  inn.innerHTML=paras.map(p=>'<p>'+esc(p)+'</p>').join('');
+  inn.innerHTML=html;
  }
  const inn=below.querySelector('.in');
  n=Math.max(1,Math.round((inn.scrollWidth+40)/W));
@@ -328,11 +334,26 @@ async function parseDocx(buf){
  return out;
 }
 function parseFb2(txt){
+ txt=txt.replace(/<binary[\s\S]*?<\/binary>/g,'');
  const doc=new DOMParser().parseFromString(txt,'application/xml');
- const bt=doc.querySelector('description book-title');if(bt&&bt.textContent.trim())bookTitle=bt.textContent.trim();
- const fn=doc.querySelector('description author first-name'),ln=doc.querySelector('description author last-name');
- bookAuthor=[fn&&fn.textContent,ln&&ln.textContent].filter(Boolean).join(' ');
- const out=[];doc.querySelectorAll('body p, body title, body subtitle').forEach(p=>{const s=p.textContent.replace(/\s+/g,' ').trim();if(s)out.push(s);});
+ const out=[];
+ if(doc.getElementsByTagName('parsererror').length){
+  const body=txt.replace(/<description>[\s\S]*?<\/description>/,'');
+  const re=/<p[^>]*>([\s\S]*?)<\/p>/g;let m;
+  const dec=x=>x.replace(/<[^>]+>/g,'').replace(/&#(\d+);/g,(q,c)=>String.fromCharCode(c)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+  while((m=re.exec(body))){const t=dec(m[1]).replace(/\s+/g,' ').trim();if(t)out.push(t);}
+  const bt=/<book-title>([\s\S]*?)<\/book-title>/.exec(txt);if(bt&&dec(bt[1]).trim())bookTitle=dec(bt[1]).trim();
+  return out;
+ }
+ const g=n=>doc.getElementsByTagName(n)[0];
+ const bt=g('book-title');if(bt&&bt.textContent.trim())bookTitle=bt.textContent.trim();
+ const au=g('author');
+ if(au){const fn=au.getElementsByTagName('first-name')[0],ln=au.getElementsByTagName('last-name')[0];
+  bookAuthor=[fn&&fn.textContent,ln&&ln.textContent].filter(Boolean).join(' ').trim();}
+ for(const body of doc.getElementsByTagName('body')){
+  if(body.getAttribute('name')==='notes')continue;
+  for(const p of body.getElementsByTagName('p')){const t=p.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t);}
+ }
  return out;
 }
 
@@ -362,9 +383,11 @@ $('#file').onchange=async e=>{
  const files=[...e.target.files];e.target.value='';
  const errs=[];let last=null;
  for(const f of files){
+  await showBusy('Добавляю: '+f.name);
   try{const rec=await readBookFile(f);await putBook(rec);ign(rec.id,false);last=rec.id;}
   catch(err){errs.push(f.name+': '+err.message);}
  }
+ hideBusy();
  await renderShelf(last);
  if(errs.length)alert('Не удалось добавить:\n'+errs.join('\n'));
 };
@@ -404,7 +427,8 @@ async function openBook(id){
  $('#title').textContent=rec.title.length>40?rec.title.slice(0,40)+'…':rec.title;
  key=rec.id;bookTitle=rec.title;bookAuthor=rec.author||'';paras=rec.paras;
  cur=+localStorage['pos_'+key]||0;dir=0;t=0;
- paginate();
+ await showBusy('Открываю книгу…');
+ try{paginate();}finally{hideBusy();}
 }
 function showShelf(){
  document.body.classList.add('inshelf');
