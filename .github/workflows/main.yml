@@ -18,6 +18,7 @@ jobs:
       - run: npm install
       - run: npm run prep
       - run: npx cap add android
+      - run: cp MainActivity.java android/app/src/main/java/com/kenzi/bookshelf/MainActivity.java
       - run: npx cap sync android
       - run: |
           cd android
