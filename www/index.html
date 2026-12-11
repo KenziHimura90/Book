@@ -115,6 +115,7 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 .orn{height:4px;background:#e3d9ae}
 #busy{position:fixed;inset:0;z-index:30;background:#000a;color:#e3d9ae;display:none;align-items:center;justify-content:center;font:bold 18px 'Courier New',monospace;text-align:center;padding:20px}
 #busy.on{display:flex}
+#dimmer{position:fixed;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:50}
 </style></head><body class="inshelf">
 <button id="mb" title="Меню">☰</button>
 <div id="menu"><div class="sheet"><h3 id="title">Моя полка</h3>
@@ -128,13 +129,16 @@ box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -4px -4px 0 rgba(0,0,0,.3
 <div class="row"><span>Анимация листания</span><div class="seg"><button id="an1">Вкл</button><button id="an0">Выкл</button></div></div>
 <div class="row"><span>Размер текста</span><div class="seg"><button id="fsm">A−</button><button id="fsv" disabled>19</button><button id="fsp">A+</button></div></div>
 <div class="row"><span>Режим</span><div class="seg"><button id="d0">☀ День</button><button id="d1">🌙 Ночь</button></div></div>
+<div class="row"><span>Не гасить экран</span><div class="seg"><button id="aw1">Вкл</button><button id="aw0">Выкл</button></div></div>
+<div class="row" style="flex-wrap:wrap"><span>Яркость <b id="brv">авто</b></span><button class="mbtn" id="brauto" style="width:auto;margin:0;padding:6px 10px">Авто</button><input id="br" type="range" min="5" max="100" value="100" style="width:100%"></div>
 <button class="close" id="cset">Закрыть</button></div></div>
 <div id="mhelp"><div class="sheet"><h3>О читалке</h3>
 <h4>Форматы</h4><ul><li>Читает EPUB, FB2, DOCX (Word) и TXT.</li><li>PDF, MOBI и старый DOC не поддерживаются: сохрани такие файлы в один из форматов выше.</li><li>Показывается только текст: картинки, таблицы и сложная вёрстка не отображаются.</li></ul>
 <h4>Как добавить книги</h4><ul><li>Меню ☰ → «+ Добавить книги»: выбери один или несколько файлов.</li><li>Меню ☰ → «📁 Выбрать папку» есть в Chrome и Edge на компьютере и в части мобильных браузеров: выбери папку, и книги из неё (до 3 уровней вложенности) будут добавляться сами. В приложении APK её нет, там добавляй файлы через «+ Добавить книги».</li></ul>
-<h4>Чтение</h4><ul><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в меню ☰ → ⚙ Настройки.</li></ul>
+<h4>Чтение</h4><ul><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>В настройках ⚙ также есть «Не гасить экран» (экран не гаснет, пока приложение открыто) и яркость. В APK яркость меняется только внутри приложения, системная не затрагивается. В браузере яркость имитируется затемнением.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в меню ☰ → ⚙ Настройки.</li></ul>
 <h4>Полка</h4><ul><li>Крестик на книге убирает её с полки, сам файл не удаляется.</li><li>Книги хранятся на устройстве, внутри приложения или браузера, и не передаются никуда.</li></ul>
 <button class="close" id="chelp">Закрыть</button></div></div>
+<div id="dimmer"></div>
 <div id="busy"></div>
 <div id="scan"></div>
 <div id="shelf"></div>
@@ -306,7 +310,33 @@ function syncUI(){
  $('#an1').classList.toggle('on',anim);$('#an0').classList.toggle('on',!anim);
  $('#d0').classList.toggle('on',!dk);$('#d1').classList.toggle('on',dk);
  $('#fsv').textContent=fs;
+ $('#aw1').classList.toggle('on',awake);$('#aw0').classList.toggle('on',!awake);
+ if(typeof syncBri==='function')syncBri();
 }
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const plug=n=>{try{return NATIVE?Capacitor.registerPlugin(n):null;}catch(e){return null;}};
+let awake=localStorage.awake!=='0',wl=null,bri=localStorage.bri?+localStorage.bri:0;
+async function applyAwake(){
+ const KA=plug('KeepAwake');
+ try{
+  if(KA){if(awake)await KA.keepAwake();else await KA.allowSleep();return;}
+  if(!navigator.wakeLock)return;
+  if(awake&&!wl&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}
+  else if(!awake&&wl){await wl.release();wl=null;}
+ }catch(e){}
+}
+async function applyBri(){
+ const v=bri?bri/100:-1;
+ document.documentElement.style.setProperty('--dim',NATIVE?0:(bri?1-v:0));
+ const SB=plug('ScreenBrightness');
+ try{if(SB)await SB.setBrightness({brightness:v});}catch(e){}
+}
+function syncBri(){$('#br').value=bri||100;$('#brv').textContent=bri?bri+'%':'авто';}
+$('#aw1').onclick=()=>{awake=true;localStorage.awake=1;syncUI();applyAwake();};
+$('#aw0').onclick=()=>{awake=false;localStorage.awake=0;syncUI();applyAwake();};
+$('#br').oninput=e=>{bri=+e.target.value;localStorage.bri=bri;syncBri();applyBri();};
+$('#brauto').onclick=()=>{bri=0;localStorage.bri=0;syncBri();applyBri();};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')applyAwake();});
 function setFs(v){fs=Math.max(12,Math.min(34,v));localStorage.fs=fs;syncUI();if(paras.length)paginate();}
 function setDark(v){document.body.classList.toggle('dark',v);localStorage.dark=v?1:0;syncUI();}
 $('#fsp').onclick=()=>setFs(fs+1);
@@ -321,7 +351,7 @@ for(const [m,b] of [['#modal','#cset'],['#mhelp','#chelp']]){
  $(b).onclick=()=>$(m).classList.remove('on');
  $(m).addEventListener('click',e=>{if(e.target===$(m))$(m).classList.remove('on');});
 }
-syncUI();
+syncUI();applyAwake();applyBri();
 $('#mb').onclick=()=>$('#menu').classList.add('on');
 $('#cmenu').onclick=()=>$('#menu').classList.remove('on');
 $('#menu').addEventListener('click',e=>{
