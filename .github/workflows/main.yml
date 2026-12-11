@@ -16,12 +16,28 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - name: PDF support
+        run: npm install pdfjs-dist@4.10.38
+        continue-on-error: true
+      - name: Backup plugins
+        run: npm install @capacitor/filesystem@8 @capacitor/share@8
+        continue-on-error: true
       - run: npm run prep
       - run: npx cap add android
       - run: npx @capacitor/assets generate --android --iconBackgroundColor '#101a3a' --iconBackgroundColorDark '#101a3a'
         continue-on-error: true
       - run: cp MainActivity.java android/app/src/main/java/com/kenzi/bookshelf/MainActivity.java
       - run: npx cap sync android
+      - name: Fixed signing key
+        continue-on-error: true
+        run: |
+          mkdir -p ~/.android
+          rm -f ~/.android/debug.keystore
+          keytool -importkeystore -srckeystore debug.p12 -srcstoretype PKCS12 -srcstorepass android -srcalias androiddebugkey -destkeystore ~/.android/debug.keystore -deststoretype JKS -deststorepass android -destalias androiddebugkey -destkeypass android -noprompt
+      - name: Version number
+        continue-on-error: true
+        run: |
+          sed -i 's/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
       - run: |
           cd android
           chmod +x ./gradlew
