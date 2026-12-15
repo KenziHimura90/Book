@@ -306,12 +306,23 @@ body.th-anime .bk .ring.done{background:#ff7eb6}
 body.th-cyber .bk{box-shadow:inset 4px 4px 0 rgba(255,255,255,.18),inset -4px -4px 0 rgba(0,0,0,.4),inset 10px 0 0 rgba(0,0,0,.28),0 0 0 3px #000,0 0 10px #00e5ff88}
 body.th-cyber .bk .ring{background:linear-gradient(90deg,#00e5ff calc(var(--p,0)*1%),#0a0f1f 0)}
 body.th-cyber .bk .ring.done{background:#00e5ff}
+#baud{display:none}body.na #baud{display:block}
+#pseek{width:100%;margin:6px 0}
+.prow{display:flex;gap:6px;margin:10px 0}
+.prow button{flex:1;font:bold 15px "Courier New",monospace;padding:12px 0;border:3px solid #000;border-radius:0;background:var(--bg);color:var(--fg);box-shadow:2px 2px 0 #000;cursor:pointer}
+.prow #pplay{flex:1.5;background:#8a6a3a;color:#fff}
+#pmini{position:fixed;left:8px;right:8px;bottom:8px;z-index:15;display:none;align-items:center;gap:8px;background:#e3d9ae;color:#2b1f15;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 8px;font:bold 13px "Courier New",monospace}
+body.inshelf #pmini.on{display:flex}
+#pmt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+#pmq{border:3px solid #000;background:#8a6a3a;color:#fff;font:bold 16px monospace;padding:4px 12px;border-radius:0;cursor:pointer}
+.lst .it.cur{background:#8a6a3a33;font-weight:bold}
 #dimmer{position:fixed;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:50}
 </style></head><body class="inshelf">
 <button id="mb" title="Меню">☰</button>
 <div id="menu"><div class="sheet"><h3 id="title">Моя полка</h3>
 <button class="mbtn" id="home">← На полку</button>
-<label class="mbtn" id="addl">+ Добавить книги<input id="file" type="file" multiple hidden></label>
+<button class="mbtn" id="baud">🎧 Аудиокнига (без копирования)</button>
+<label class="mbtn" id="addl">+ Добавить книги и аудио<input id="file" type="file" multiple hidden></label>
 <button class="mbtn" id="fold">📁 Выбрать папку</button>
 <button class="mbtn" id="bm">🔖 Закладка</button>
 <button class="mbtn" id="btoc">📑 Оглавление и закладки</button>
@@ -332,7 +343,7 @@ body.th-cyber .bk .ring.done{background:#00e5ff}
 <div class="row" style="flex-wrap:wrap"><span>Тема полки</span><div class="ths" id="ths"><button data-t="wood">🪵 Дерево</button><button data-t="stone">🧱 Камень</button><button data-t="newyear">🎄 Новый год</button><button data-t="halloween">🎃 Хэллоуин</button><button data-t="space">🚀 Космос</button><button data-t="sea">🌊 Море</button><button data-t="anime">🌸 Аниме</button><button data-t="cyber">🏮 Киберпанк</button><button data-t="autumn">🍂 Осень</button><button data-t="castle">🏰 Замок</button><button data-t="forest">🌿 Лес</button><button data-t="candy">🍭 Сладости</button><button data-t="magic">🔮 Магия</button><button data-t="pirate">🏴‍☠️ Пираты</button><button data-t="arcade">🕹 Аркада</button><button data-t="desert">🌵 Пустыня</button><button data-t="auto">🗓 Авто</button></div></div>
 <button class="close" id="cset">Закрыть</button></div></div>
 <div id="mhelp"><div class="sheet"><h3>О читалке</h3>
-<h4>Форматы</h4><ul><li>Читает EPUB, FB2, DOCX (Word), TXT и PDF с текстовым слоем. Отсканированные PDF без текста не открываются.</li><li>MOBI и старый DOC не поддерживаются: сохрани такие файлы в один из форматов выше.</li><li>Картинки показываются в EPUB и FB2 (до 150 штук на книгу). В PDF и Word картинки, таблицы и сложная вёрстка не отображаются.</li></ul>
+<h4>Форматы</h4><ul><li>Читает EPUB, FB2, DOCX (Word), TXT и PDF с текстовым слоем. Отсканированные PDF без текста не открываются.</li><li>Аудиокниги: MP3, M4A, M4B, OGG, OPUS, FLAC, WAV. Меню ☰ → «🎧 Аудиокнига»: выбери все файлы одной книги сразу, они соберутся в одну аудиокнигу с главами. Файлы остаются на месте и не копируются в приложение, поэтому не перемещай и не удаляй их. Позиция запоминается, есть скорость, перемотка и таймер сна.</li><li>MOBI и старый DOC не поддерживаются: сохрани такие файлы в один из форматов выше.</li><li>Картинки показываются в EPUB и FB2 (до 150 штук на книгу). В PDF и Word картинки, таблицы и сложная вёрстка не отображаются.</li></ul>
 <h4>Как добавить книги</h4><ul><li>Меню ☰ → «+ Добавить книги»: выбери один или несколько файлов.</li><li>Меню ☰ → «📁 Выбрать папку» есть в Chrome и Edge на компьютере и в части мобильных браузеров: выбери папку, и книги из неё (до 3 уровней вложенности) будут добавляться сами. В приложении APK её нет, там добавляй файлы через «+ Добавить книги».</li></ul>
 <h4>Чтение</h4><ul><li>Касание по центру страницы скрывает и показывает кнопку меню ☰. В меню есть закладки, оглавление и поиск по книге.</li><li>Листание: свайп по странице, касание правого края (вперёд) или левого (назад), стрелки на клавиатуре.</li><li>Прогресс сохраняется автоматически, на обложке на полке виден процент прочитанного.</li><li>В настройках ⚙ также есть «Не гасить экран» (экран не гаснет, пока приложение открыто) и яркость. Яркость: 5 уровней (1 — самый тёмный, 5 — самый яркий). Повторное нажатие на выбранный уровень возвращает яркость системы. В APK яркость экрана меняется только пока приложение открыто.</li><li>Размер текста, день/ночь и анимацию листания можно изменить в меню ☰ → ⚙ Настройки.</li></ul>
 <h4>Полка</h4><ul><li>На полке есть поиск, сортировка и фильтры (меню ☰ → 🔎). Обложки берутся из EPUB и FB2.</li><li>Резервная копия: меню ☰ → 💾. Она сохраняет прогресс, закладки и настройки, а при желании и всю библиотеку.</li><li>Тему полки (дерево, камень, Новый год, Хэллоуин, космос, море) можно выбрать в настройках ⚙.</li><li>Крестик на книге убирает её с полки, сам файл не удаляется.</li><li>Книги хранятся на устройстве, внутри приложения или браузера, и не передаются никуда.</li></ul>
@@ -348,6 +359,17 @@ body.th-cyber .bk .ring.done{background:#00e5ff}
 <div id="flip"><div class="vp" id="leaf"><div class="in"></div><div class="num"></div><div class="cover"><div class="cin"><div class="ct"></div><div class="orn"></div><div class="ca"></div></div></div><div id="shade"></div></div><div id="fedge"></div><div id="cback"></div></div>
 <div id="flapw"><div id="flap"></div></div>
 </div>
+<div id="pmini"><span id="pmt"></span><button id="pmq">▶</button></div>
+<div id="player" class="mod"><div class="sheet"><h3 id="pt">Аудиокнига</h3>
+<div id="pn" style="font-size:13px;margin-bottom:6px"></div>
+<input type="range" id="pseek" min="0" max="1000" value="0">
+<div class="row"><span id="pcur">0:00</span><span id="pdur">0:00</span></div>
+<div class="prow"><button id="pprev">⏮</button><button id="pb15">−15</button><button id="pplay">▶</button><button id="pf30">+30</button><button id="pnext">⏭</button></div>
+<div class="row"><span>Скорость</span><div class="seg" id="pspd"><button data-v="0.8">0.8</button><button data-v="1">1</button><button data-v="1.25">1.25</button><button data-v="1.5">1.5</button><button data-v="2">2</button></div></div>
+<div class="row"><span>Сон</span><div class="seg" id="pslp"><button data-v="0">Выкл</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="60">60</button><button data-v="eot">Глава</button></div></div>
+<div id="ptl" class="lst"></div>
+<button class="mbtn" id="pstop">Остановить и выгрузить</button>
+<button class="close" id="pclose">Закрыть</button></div></div>
 <div id="rib"></div>
 <div id="toast"></div>
 <div id="mtoc" class="mod"><div class="sheet"><h3>Оглавление и закладки</h3>
@@ -726,7 +748,7 @@ $('#bx1').onclick=async()=>{
 $('#bx2').onclick=async()=>{
  await showBusy('Собираю копию библиотеки…');
  try{
-  const metas=await allBooks(),texts=[];
+  const metas=(await allBooks()).filter(m=>m.type!=='audio'),texts=[];
   for(const m of metas){const t=await getText(m.id);texts.push(t||{id:m.id,paras:m.paras||[],imgs:[],toc:[]});}
   const m2=metas.map(m=>{const c=Object.assign({},m);delete c.paras;return c;});
   const js_=JSON.stringify({app:'kenzi-shelf',v:2,kind:'full',ls:lsDump(),metas:m2,texts});
@@ -751,6 +773,214 @@ $('#impf').onchange=async e=>{
 $('#errr').onclick=()=>location.reload();
 $('#errx').onclick=()=>$('#err').classList.remove('on');
 $('#errc').onclick=()=>{if(confirm('Это удалит все книги, прогресс и настройки. Продолжить?')){localStorage.clear();const r=indexedDB.deleteDatabase('reader');r.onsuccess=r.onerror=r.onblocked=()=>location.reload();}};
+
+// аудиокниги
+const au=new Audio();au.preload='auto';
+const NA=!!(AB&&AB.pickAudio);
+if(NA)document.body.classList.add('na');
+let AP=null,apDrag=false,apSave=0,apSpeed=+localStorage.aspd||1,sleepEnd=0,sleepEOT=false,ST={i:0,pos:0,dur:0,playing:false,ok:false},wasPl=false;
+const fmtT=x=>{x=Math.max(0,Math.floor(x||0));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),c=x%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0');};
+const isNat=()=>!!(AP&&AP.rec.native);
+const curT=()=>isNat()?ST.pos/1000:(au.currentTime||0);
+const curD=()=>isNat()?(ST.dur/1000||0):(isFinite(au.duration)?(au.duration||0):0);
+const isPl=()=>isNat()?!!ST.playing:!au.paused;
+function nst(){if(!isNat())return;try{const n=JSON.parse(AB.getState());if(n.ok)ST=n;else{ST.ok=false;ST.playing=false;}}catch(e){}}
+function getDur(f){
+ return new Promise(res=>{
+  const a=new Audio(),u=URL.createObjectURL(f);let done=false;
+  const end=d=>{if(done)return;done=true;URL.revokeObjectURL(u);res(isFinite(d)?d:0);};
+  a.preload='metadata';a.onloadedmetadata=()=>end(a.duration);a.onerror=()=>end(0);setTimeout(()=>end(0),10000);a.src=u;
+ });
+}
+const sortNat=(a,b)=>(a.name||'').localeCompare(b.name||'','ru',{numeric:true});
+function guessTitle(names,album){
+ let g=album||(names[0]||'').replace(/\.[^.]+$/,'').replace(/_+/g,' ');
+ if(!album&&names.length>1)g=g.replace(/[\s\-–.]*\d+\s*$/,'').trim()||g;
+ return g;
+}
+// копирование в память (запасной вариант без нативного плеера)
+async function addAudio(files){
+ files.sort(sortNat);
+ const title=(prompt('Название аудиокниги ('+files.length+' файл.)',guessTitle(files.map(f=>f.name)))||'').trim();
+ if(!title)return null;
+ const id='audio_'+hashOf(title+'|'+files.length+'|'+files.reduce((a,f)=>a+f.size,0)).toString(36);
+ const tracks=[];
+ for(let i=0;i<files.length;i++){
+  await showBusy('Копирую аудио '+(i+1)+'/'+files.length+'…');
+  await tx('readwrite',s=>s.put({id:id+'#'+i,blob:files[i]}),'audio');
+  const d=await getDur(files[i]);
+  tracks.push({n:files[i].name.replace(/\.[^.]+$/,''),d,s:files[i].size});
+ }
+ hideBusy();
+ await tx('readwrite',s=>s.put({id,type:'audio',name:title,title,author:'',tracks,added:Date.now(),fmt:'audio'}));
+ ign(id,false);
+ return id;
+}
+// нативный вариант: файлы остаются на месте
+window.onAudioBusy=()=>{showBusy('Читаю аудиофайлы…');};
+window.onAudioPicked=async o=>{
+ hideBusy();
+ const fl=(o&&o.files)||[];if(!fl.length)return;
+ fl.sort(sortNat);
+ const title=(prompt('Название аудиокниги ('+fl.length+' файл.)',guessTitle(fl.map(f=>f.name||''),o.album))||'').trim();
+ if(!title)return;
+ const id='audio_'+hashOf(title+'|'+fl.length+'|'+fl.reduce((a,f)=>a+(f.size||0),0)).toString(36);
+ const tracks=fl.map(f=>({n:(f.name||'').replace(/\.[^.]+$/,''),d:(f.dur||0)/1000,s:f.size||0,u:f.uri}));
+ const rec={id,type:'audio',native:true,name:title,title,author:o.artist||'',tracks,cover:o.cover||null,added:Date.now(),fmt:'audio'};
+ await tx('readwrite',s=>s.put(rec));ign(id,false);renderShelf(id);
+};
+window.onAudioEvent=(ev,i,v)=>{
+ if(!AP||!isNat())return;
+ if(ev==='prepared'||ev==='track'){AP.i=i;renderTracks();}
+ else if(ev==='error')toast('Не удалось открыть файл. Возможно, он перемещён или удалён.',4000);
+ else if(ev==='done'){nst();apSavePos(true,true);}
+ else if(ev==='stopped'){sleepEnd=0;sleepEOT=false;syncAP();}
+ nst();apUI();
+};
+function apElapsed(){if(!AP)return 0;let t=0;for(let k=0;k<AP.i;k++)t+=AP.rec.tracks[k].d||0;return t+curT();}
+function apTotal(){return AP?AP.rec.tracks.reduce((a,t)=>a+(t.d||0),0):0;}
+function apSavePos(force,done){
+ if(!AP)return;const n=Date.now();if(!force&&n-apSave<3000)return;apSave=n;
+ const id=AP.rec.id,tot=apTotal();
+ localStorage['apos_'+id]=JSON.stringify({i:AP.i,t:curT()});
+ localStorage['tot_'+id]=Math.round(tot)+1;
+ localStorage['pos_'+id]=done?Math.round(tot)+1:Math.round(apElapsed());
+}
+function apUI(){
+ if(!AP)return;
+ const t=AP.rec.tracks[AP.i]||{n:'',d:0},d=curD()||t.d||0;
+ $('#pt').textContent=AP.rec.title;
+ $('#pn').textContent=(AP.i+1)+'/'+AP.rec.tracks.length+' · '+t.n;
+ $('#pcur').textContent=fmtT(curT());$('#pdur').textContent=fmtT(d);
+ if(!apDrag)$('#pseek').value=d?Math.round(curT()/d*1000):0;
+ const pl=isPl();$('#pplay').textContent=pl?'⏸':'▶';$('#pmq').textContent=pl?'⏸':'▶';
+ $('#pmt').textContent='🎧 '+AP.rec.title+' · '+fmtT(apElapsed());
+ document.querySelectorAll('#ptl .it').forEach((e,k)=>e.classList.toggle('cur',k===AP.i));
+}
+function renderTracks(){
+ if(!AP)return;
+ const l=$('#ptl');l.innerHTML='';
+ AP.rec.tracks.forEach((t,k)=>{const d=document.createElement('div');d.className='it';d.textContent=(k+1)+'. '+t.n+(t.d?' · '+fmtT(t.d):'');d.onclick=()=>loadTrack(k,0,true);l.appendChild(d);});
+}
+function syncAP(){
+ document.querySelectorAll('#pspd button').forEach(b=>b.classList.toggle('on',+b.dataset.v===apSpeed));
+ const sv=sleepEOT?'eot':(sleepEnd?'t':'0');
+ document.querySelectorAll('#pslp button').forEach(b=>b.classList.toggle('on',b.dataset.v===sv||(sleepEnd&&b.dataset.v===String(sleepEnd.m))));
+}
+async function loadTrack(i,startT,play){
+ if(!AP||i<0||i>=AP.rec.tracks.length)return;
+ if(isNat()){AB.openTrack(i,Math.round((startT||0)*1000),!!play);AP.i=i;setTimeout(()=>{nst();apUI();},300);renderTracks();apUI();return;}
+ const row=await tx('readonly',s=>s.get(AP.rec.id+'#'+i),'audio');
+ if(!row||!row.blob){toast('Файл трека не найден. Добавь аудиокнигу заново.',3500);return;}
+ const old=AP.url;AP.url=URL.createObjectURL(row.blob);AP.i=i;
+ au.src=AP.url;if(old)URL.revokeObjectURL(old);
+ au.defaultPlaybackRate=apSpeed;au.playbackRate=apSpeed;
+ au.onloadedmetadata=()=>{
+  if(startT>0&&startT<au.duration)au.currentTime=startT;
+  if(!AP.rec.tracks[i].d&&isFinite(au.duration))AP.rec.tracks[i].d=au.duration;
+  apUI();
+ };
+ if(play)au.play().catch(()=>{});
+ setMedia();renderTracks();apUI();
+}
+function setMedia(){
+ if(!('mediaSession' in navigator)||!AP||isNat())return;
+ try{
+  navigator.mediaSession.metadata=new MediaMetadata({title:AP.rec.tracks[AP.i].n,artist:AP.rec.title,album:'Книжная полка'});
+  const h=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+  h('play',()=>au.play());h('pause',()=>au.pause());
+  h('previoustrack',apPrev);h('nexttrack',apNext);
+  h('seekbackward',()=>apSkip(-15));h('seekforward',()=>apSkip(30));
+ }catch(e){}
+}
+const apLater=()=>setTimeout(()=>{nst();apUI();},250);
+function apSkip(d){
+ if(!AP)return;
+ if(isNat()){AB.skip(d*1000);apLater();return;}
+ const t=au.currentTime+d;if(t<0)au.currentTime=0;else if(isFinite(au.duration)&&t>=au.duration)apNext();else au.currentTime=t;
+}
+function apPrev(){
+ if(!AP)return;
+ if(isNat()){AB.prev();apLater();return;}
+ if(au.currentTime>3||AP.i===0)au.currentTime=0;else loadTrack(AP.i-1,0,!au.paused);
+}
+function apNext(){
+ if(!AP)return;
+ if(isNat()){AB.next();apLater();return;}
+ if(AP.i<AP.rec.tracks.length-1)loadTrack(AP.i+1,0,!au.paused);
+}
+function apToggle(){
+ if(!AP)return;
+ if(isNat()){AB.toggle();apLater();return;}
+ if(au.paused)au.play().catch(()=>toast('Не удалось воспроизвести файл'));else au.pause();
+}
+function apStop(){
+ if(isNat()){try{AB.release();}catch(e){}}
+ au.pause();au.removeAttribute('src');au.load();
+ if(AP&&AP.url)URL.revokeObjectURL(AP.url);
+ AP=null;sleepEnd=0;sleepEOT=false;
+ $('#pmini').classList.remove('on');$('#player').classList.remove('on');
+}
+function checkSleep(){if(sleepEnd&&Date.now()>=sleepEnd.t){if(!isNat())au.pause();sleepEnd=0;syncAP();toast('Таймер сна: воспроизведение остановлено',3000);}}
+async function openAudio(rec){
+ document.querySelectorAll('.bk.pull').forEach(e=>e.classList.remove('pull'));
+ if(!AP||AP.rec.id!==rec.id){
+  if(isNat()){try{AB.release();}catch(e){}}
+  au.pause();
+  if(AP&&AP.url){URL.revokeObjectURL(AP.url);}
+  let sv={i:0,t:0};try{sv=JSON.parse(localStorage['apos_'+rec.id]||'null')||sv;}catch(e){}
+  const i0=Math.min(sv.i||0,rec.tracks.length-1);
+  AP={rec,i:i0,url:null};sleepEnd=0;sleepEOT=false;
+  if(rec.native){
+   if(!NA){toast('Эта аудиокнига добавлена в приложении с нативным плеером',4000);AP=null;return;}
+   ST={i:i0,pos:Math.round((sv.t||0)*1000),dur:Math.round((rec.tracks[i0].d||0)*1000),playing:false,ok:false};
+   AB.load(JSON.stringify(rec.tracks.map(t=>t.u)),i0,Math.round((sv.t||0)*1000),false,apSpeed);
+   renderTracks();
+  }else await loadTrack(i0,sv.t||0,false);
+ }
+ $('#pmini').classList.add('on');syncAP();apUI();$('#player').classList.add('on');
+}
+setInterval(()=>{
+ if(!isNat())return;
+ nst();
+ if(AP&&ST.ok&&ST.i!==AP.i){AP.i=ST.i;renderTracks();}
+ if(wasPl&&!ST.playing)apSavePos(true);
+ wasPl=!!ST.playing;
+ checkSleep();apUI();apSavePos(false);
+},1000);
+au.ontimeupdate=()=>{if(isNat())return;apUI();apSavePos(false);checkSleep();};
+au.onplay=au.onpause=()=>{if(isNat())return;apUI();if(au.paused)apSavePos(true);if('mediaSession' in navigator)navigator.mediaSession.playbackState=au.paused?'paused':'playing';};
+au.onerror=()=>{if(AP&&!isNat()&&au.src)toast('Не удалось воспроизвести файл (формат не поддерживается?)',3500);};
+au.onended=()=>{
+ if(!AP||isNat())return;
+ if(sleepEOT){sleepEOT=false;apSavePos(true);syncAP();return;}
+ if(AP.i<AP.rec.tracks.length-1)loadTrack(AP.i+1,0,true);
+ else{apSavePos(true,true);apUI();}
+};
+$('#pplay').onclick=apToggle;$('#pmq').onclick=apToggle;
+$('#pprev').onclick=apPrev;$('#pnext').onclick=apNext;
+$('#pb15').onclick=()=>apSkip(-15);$('#pf30').onclick=()=>apSkip(30);
+$('#pseek').oninput=e=>{apDrag=true;const d=curD();if(d)$('#pcur').textContent=fmtT(e.target.value/1000*d);};
+$('#pseek').onchange=e=>{
+ const d=curD();
+ if(d){const t=e.target.value/1000*d;if(isNat()){AB.seekTo(Math.round(t*1000));apLater();}else au.currentTime=t;}
+ apDrag=false;
+};
+document.querySelectorAll('#pspd button').forEach(b=>b.onclick=()=>{
+ apSpeed=+b.dataset.v;localStorage.aspd=apSpeed;au.defaultPlaybackRate=apSpeed;au.playbackRate=apSpeed;
+ if(NA){try{AB.setSpeed(apSpeed);}catch(e){}}
+ syncAP();
+});
+document.querySelectorAll('#pslp button').forEach(b=>b.onclick=()=>{
+ const v=b.dataset.v;sleepEOT=false;sleepEnd=0;
+ if(v==='eot')sleepEOT=true;else if(+v>0)sleepEnd={t:Date.now()+(+v)*60000,m:v};
+ if(isNat()){try{AB.setSleep(+v>0?+v:0);AB.setStopAtEnd(v==='eot');}catch(e){}}
+ syncAP();toast(v==='0'?'Таймер сна выключен':v==='eot'?'Остановлю в конце главы':'Остановлю через '+v+' мин');
+});
+$('#pclose').onclick=()=>$('#player').classList.remove('on');
+$('#pstop').onclick=()=>apStop();
+$('#pmt').onclick=()=>{if(AP){apUI();$('#player').classList.add('on');}};
+$('#baud').onclick=()=>{$('#menu').classList.remove('on');try{AB.pickAudio();}catch(e){toast('Нативный выбор недоступен');}};
 function go(d){
  if(busy||!paras.length||!begin(d))return;
  if(!anim){cur=tgt;dir=0;t=0;reset();return;}
@@ -932,11 +1162,11 @@ async function parsePdf(buf,onP){
  return out;
 }
 
-const dbp=new Promise((res,rej)=>{const r=indexedDB.open('reader',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('books'))d.createObjectStore('books',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('texts'))d.createObjectStore('texts',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const dbp=new Promise((res,rej)=>{const r=indexedDB.open('reader',4);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('books'))d.createObjectStore('books',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('texts'))d.createObjectStore('texts',{keyPath:'id'});if(!d.objectStoreNames.contains('audio'))d.createObjectStore('audio',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 function tx(mode,fn,store='books'){return dbp.then(db=>new Promise((res,rej)=>{const t=db.transaction(store,mode);const rq=fn(t.objectStore(store));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('Ошибка базы данных'));}));}
 const allBooks=()=>tx('readonly',s=>s.getAll()),getBook=id=>tx('readonly',s=>s.get(id)),getText=id=>tx('readonly',s=>s.get(id),'texts');
 const putBook=async b=>{const m=Object.assign({},b);delete m.paras;delete m.imgs;delete m.toc;await tx('readwrite',s=>s.put({id:b.id,paras:b.paras,imgs:b.imgs||[],toc:b.toc||[]}),'texts');await tx('readwrite',s=>s.put(m));};
-const delBook=async id=>{await tx('readwrite',s=>s.delete(id));await tx('readwrite',s=>s.delete(id),'texts');};
+const delBook=async id=>{if(typeof AP!=='undefined'&&AP&&AP.rec.id===id)apStop();await tx('readwrite',s=>s.delete(id));await tx('readwrite',s=>s.delete(id),'texts');await tx('readwrite',s=>s.delete(IDBKeyRange.bound(id+'#',id+'#\uffff')),'audio');};
 async function migrate(){const l=await allBooks();for(const b of l){if(b.paras)await putBook(b);}}
 const hashOf=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 const hueOf=t=>(hashOf(t)*137.508)%360;
@@ -968,7 +1198,10 @@ async function readBookFile(f,onP){
 $('#file').onchange=async e=>{
  const files=[...e.target.files];e.target.value='';
  const errs=[];let last=null;
- for(const f of files){
+ const isAud=f=>/\.(mp3|m4a|m4b|aac|ogg|opus|wav|flac)$/i.test(f.name)||(f.type||'').startsWith('audio/');
+ const auds=files.filter(isAud);
+ if(auds.length){if(NA)toast('Аудио добавляй кнопкой «🎧 Аудиокнига»: так файлы не копируются',4500);else{try{const id=await addAudio(auds);if(id)last=id;}catch(err){hideBusy();errs.push('Аудио: '+err.message);}}}
+ for(const f of files.filter(x=>!isAud(x))){
   await showBusy('Добавляю: '+f.name);
   try{
    const rec=await readBookFile(f,(n,m)=>{$('#busy').textContent='Добавляю: '+f.name+' ('+n+'/'+m+')';});
@@ -1006,7 +1239,7 @@ async function renderShelf(popId){
    bk.style.setProperty('--cov',bookColor(b.title));
    bk.style.setProperty('--hk',(0.94+seed*0.02).toFixed(2));
    bk.style.setProperty('--r',((seed-5)*0.35).toFixed(2)+'deg');
-   const t=document.createElement('div');t.className='bt';t.textContent=b.title;
+   const t=document.createElement('div');t.className='bt';t.textContent=(b.type==='audio'?'🎧 ':'')+b.title;
    const pc=Math.round(pct),pg=document.createElement('div');pg.className='ring'+(pc>=100?' done':'');pg.style.setProperty('--p',pc);pg.title='Прочитано '+pc+'%';pg.innerHTML='<b>'+pc+'%</b>';
    const x=document.createElement('button');x.className='x';x.textContent='✕';x.title='Убрать с полки';
    x.onclick=async ev=>{ev.stopPropagation();if(confirm('Убрать «'+b.title+'» с полки?')){await delBook(b.id);ign(b.id,true);localStorage.removeItem('pos_'+b.id);localStorage.removeItem('tot_'+b.id);renderShelf();}};
@@ -1023,6 +1256,7 @@ async function renderShelf(popId){
 }
 async function openBook(id){
  const rec=await getBook(id);if(!rec){renderShelf();return;}
+ if(rec.type==='audio'){await openAudio(rec);return;}
  let T=null;try{T=await getText(id);}catch(e){}
  if(!T)T={paras:rec.paras||[],imgs:[],toc:[]};
  if(!T.paras||!T.paras.length){alert('Текст книги не найден. Удали её с полки и добавь заново.');return;}
