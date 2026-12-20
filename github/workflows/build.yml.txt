@@ -16,13 +16,39 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - name: PDF support
+        run: npm install pdfjs-dist@4.10.38
+        continue-on-error: true
+      - name: Backup plugins
+        run: npm install @capacitor/filesystem@8 @capacitor/share@8
+        continue-on-error: true
       - run: npm run prep
       - run: npx cap add android
+      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#101a3a' --iconBackgroundColorDark '#101a3a'
+        continue-on-error: true
+      - run: cp MainActivity.java android/app/src/main/java/com/kenzi/bookshelf/MainActivity.java
       - run: npx cap sync android
+      - name: Fixed signing key and version
+        run: |
+          test -f debug.p12 || { echo "ОШИБКА: в корне репозитория нет файла debug.p12"; exit 1; }
+          cp signing.gradle android/signing.gradle
+          echo "apply from: '../signing.gradle'" >> android/app/build.gradle
+      - name: Audio permissions
+        continue-on-error: true
+        run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: |
           cd android
           chmod +x ./gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug || { echo "Новый MainActivity не собрался, использую запасной"; cp ../MainActivity_safe.java app/src/main/java/com/kenzi/bookshelf/MainActivity.java; ./gradlew assembleDebug; }
+      - name: Show signature and version
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs $APK | head -5
+          echo "=== ОТПЕЧАТОК ДОЛЖЕН БЫТЬ ОДИНАКОВЫМ У ВСЕХ СБОРОК ==="
+          grep -q 'Signer #1 certificate SHA-256' <($BT/apksigner verify --print-certs $APK) || exit 1
+          $BT/aapt dump badging $APK | head -1
       - uses: actions/upload-artifact@v4
         with:
           name: book-shelf-apk
