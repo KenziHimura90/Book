@@ -423,6 +423,13 @@ body.lite .pp{filter:none}
 body.lite .pp::before,body.lite .pp::after{animation:none!important}
 body.lite .pp.v5::before{box-shadow:0 0 6px 2px var(--ag)}
 body.lite .rack{box-shadow:none}
+#modal .sheet,.mod .sheet{max-height:88vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#modal .row,.mod .row{flex-wrap:wrap}
+#modal .row>span,.mod .row>span{flex:1 1 100%}
+#modal .row>.seg,.mod .row>.seg,#modal .row>.ths{flex:1 1 100%;width:100%;box-sizing:border-box}
+.seg{flex-wrap:wrap}
+.seg button{flex:1 1 auto;padding:8px 6px;font-size:13px;min-width:0}
+#modal .close,.mod .close{position:sticky;bottom:0;width:100%}
 #dimmer{position:fixed;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;z-index:50}
 </style></head><body class="inshelf">
 <button id="mb" title="Меню">☰</button>
