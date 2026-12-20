@@ -194,7 +194,14 @@ public class MainActivity extends BridgeActivity {
         try {
             JSONArray a = new JSONArray(json);
             list.clear();
-            for (int k = 0; k < a.length(); k++) list.add(a.getString(k));
+            for (int k = 0; k < a.length(); k++) {
+                String u = a.getString(k);
+                if (u != null && u.startsWith("content://")) list.add(u);
+            }
+            if (list.isEmpty()) {
+                ev("error", 0, -3);
+                return;
+            }
             speed = sp > 0 ? sp : 1f;
             stopAtEnd = false;
             openTrack(i, ms, play);
@@ -253,6 +260,7 @@ public class MainActivity extends BridgeActivity {
             h.removeCallbacks(sleepRun);
             sleepRun = null;
         }
+        if (minutes > 600) minutes = 600;
         if (minutes > 0) {
             sleepRun = new Runnable() {
                 public void run() {
